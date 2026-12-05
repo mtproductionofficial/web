@@ -1,0 +1,184 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-bebas: 'Bebas Neue', cursive, sans-serif;
+    --font-montserrat: 'Montserrat', sans-serif;
+    --font-poppins: 'Poppins', sans-serif;
+    --font-inter: 'Inter', sans-serif;
+    --color-mt-gold: #FFD700;
+    --color-mt-crimson: #E50914;
+    --color-mt-dark: #090909;
+    --color-mt-card: #141414;
+    --color-mt-muted: #AAAAAA;
+
+    /* Motion System Tokens */
+    --motion-fast: 140ms;
+    --motion-standard: 240ms;
+    --motion-smooth: 420ms;
+    --motion-cinematic: 700ms;
+    --motion-stagger: 60ms;
+    --ease-standard: cubic-bezier(0.2, 0.7, 0.2, 1);
+    --ease-cinematic: cubic-bezier(0.22, 1, 0.36, 1);
+    --motion-distance-small: 8px;
+    --motion-distance-medium: 18px;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    background-color: #090909;
+    color: #ffffff;
+    font-family: var(--font-poppins);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    overflow-x: hidden;
+    background-color: #090909;
+    min-height: 100vh;
+    touch-action: pan-y;
+  }
+
+  /* GPU-accelerated motion surfaces */
+  .gpu-layer {
+    transform: translateZ(0);
+    backface-visibility: hidden;
+    will-change: transform;
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #090909;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #2a2a2a;
+    border-radius: 3px;
+    transition: background 0.2s ease;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #FFD700;
+  }
+}
+
+/* Typography Utility Classes */
+.font-bebas {
+  font-family: var(--font-bebas);
+  letter-spacing: 0.05em;
+}
+
+.font-montserrat {
+  font-family: var(--font-montserrat);
+}
+
+.font-poppins {
+  font-family: var(--font-poppins);
+}
+
+.font-inter {
+  font-family: var(--font-inter);
+}
+
+/* Micro-interaction & Motion Utility Classes */
+.transition-cinematic {
+  transition: all var(--motion-smooth) var(--ease-cinematic);
+}
+
+.transition-fast {
+  transition: all var(--motion-fast) var(--ease-standard);
+}
+
+.hover-lift {
+  transition: transform var(--motion-fast) var(--ease-standard), box-shadow var(--motion-fast) var(--ease-standard);
+}
+.hover-lift:hover {
+  transform: translateY(-2px);
+}
+.hover-lift:active {
+  transform: translateY(0) scale(0.99);
+}
+
+.hover-scale-subtle {
+  transition: transform var(--motion-smooth) var(--ease-cinematic);
+}
+.hover-scale-subtle:hover {
+  transform: scale(1.025);
+}
+
+/* Cinematic text outlines and glow */
+.text-stroke-gold {
+  -webkit-text-stroke: 1px rgba(255, 215, 0, 0.6);
+  color: transparent;
+}
+
+.text-stroke-white {
+  -webkit-text-stroke: 1px rgba(255, 255, 255, 0.4);
+  color: transparent;
+}
+
+.text-glow-gold {
+  text-shadow: 0 0 20px rgba(255, 215, 0, 0.45);
+}
+
+.text-glow-crimson {
+  text-shadow: 0 0 20px rgba(229, 9, 20, 0.55);
+}
+
+.box-glow-gold {
+  box-shadow: 0 0 35px -5px rgba(255, 215, 0, 0.25);
+}
+
+.box-glow-crimson {
+  box-shadow: 0 0 35px -5px rgba(229, 9, 20, 0.3);
+}
+
+/* Subtle Film Grain Overlay */
+.film-grain {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 0);
+  background-size: 24px 24px;
+}
+
+/* Letterbox cinematic effect helper */
+.letterbox-bars::before,
+.letterbox-bars::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 24px;
+  background: #000000;
+  z-index: 20;
+  pointer-events: none;
+}
+.letterbox-bars::before {
+  top: 0;
+}
+.letterbox-bars::after {
+  bottom: 0;
+}
+
+/* Accessibility & Reduced Motion Overrides */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .hover-lift:hover,
+  .hover-scale-subtle:hover {
+    transform: none !important;
+  }
+}
