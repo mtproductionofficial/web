@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>MTPRODUCTION | STORIES BEYOND IMAGINATION</title>
+    <script>
+      // GitHub Pages SPA 404 Redirect Handler
+      // Automatically redirects deep-linked clean URLs (e.g. /repo-name/vcard or /team)
+      // to the HashRouter equivalent (/repo-name/#/vcard or /#/team) without 404 errors.
+      (function () {
+        var loc = window.location;
+        var isGitHubSubdir = loc.hostname.endsWith('github.io') && loc.pathname.split('/').filter(Boolean).length > 1;
+        var segments = loc.pathname.split('/').filter(Boolean);
+        var basePath = '/';
+        var routePath = loc.pathname;
+
+        if (isGitHubSubdir && segments.length > 0) {
+          basePath = '/' + segments[0] + '/';
+          routePath = '/' + segments.slice(1).join('/');
+        }
+
+        var targetUrl =
+          loc.protocol +
+          '//' +
+          loc.host +
+          basePath +
+          '#' +
+          routePath +
+          (loc.search || '') +
+          (loc.hash ? loc.hash.replace(/^#/, '') : '');
+
+        loc.replace(targetUrl);
+      })();
+    </script>
+  </head>
+  <body style="background:#090909;color:#ffffff;font-family:sans-serif;display:flex;align-items:center;justify-content:center;height:100vh;margin:0;">
+    Redirecting to MT Production...
+  </body>
+</html>

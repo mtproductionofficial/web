@@ -1,0 +1,6 @@
+/vcard.html   /index.html   200
+/vcard        /index.html   200
+/vcard/*      /index.html   200
+/privacy.html /index.html   200
+/terms.html   /index.html   200
+/*            /index.html   200
